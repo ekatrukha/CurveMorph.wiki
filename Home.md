@@ -11,4 +11,5 @@ It works with virtual stacks, multi-color images, timelapses, etc.
 
 * **[[Installation]]**
 * **[[Getting started]]**
+* **[[General idea]]**
 * **[[How to cite]]**
