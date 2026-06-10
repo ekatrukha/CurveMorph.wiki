@@ -52,3 +52,17 @@ at the (intentionally exaggerated) interpolation examples below:
 	<source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/e2bc7d51-0170-48cf-9f58-c51612aea5ac">
 	<img width="380"  alt="compare algos" src="https://github.com/user-attachments/assets/b37987e2-37d0-42ec-8403-891a7857c870">
 </picture> 
+ 
+In short, methods are fine, depending on the goal.   
+
+### Ends mapping 
+
+When you draw a line/curve ROI in Fiji, its ends are different:   
+one can be called first (where you start drawing) and the other one last (end of the drawing).   
+The transition between two ROIs requires algorithms to decide: 
+1) Which end of ROI #1 will transform to which end of ROI #2 (for both algos from above);
+2) For the morph algorithm, which (first or last) end would be used to move (account for translation) of ROI 1 (apart from the centroid mode, see below); 
+
+   
+
+
