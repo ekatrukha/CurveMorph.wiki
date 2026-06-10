@@ -54,6 +54,9 @@ at the (intentionally exaggerated) interpolation examples below:
 </picture> 
  
 The choice of the algorithm depends on the goal/underlying filament behaviour.   
+For both algorithms, the correspondence between ends of ROIs needs to be established.    
+Since the morphing algorithm interpolates only angles along the ROI, but not the XY position,      
+one also needs to specify the translation component for it (see below).    
 
 ### Ends mapping 
 
@@ -61,7 +64,8 @@ When a line/curve ROI is drawn in Fiji, its ends are different:
 one end can be called first (where you start drawing) and the other one last (the end of the drawing).   
 To build an intermediate transition between two ROIs (ROI1 to ROI 2), the algorithms need to decide: 
 1) Which end of ROI1 will transform to which end of ROI2 (for both algos from above);
-2) For the morph algorithm, which (first or last) end would be used to account for translation (movement) of ROI 1 compared to ROI 2 (apart from the centroid mode, see below); 
+2) For the morph algorithm, which (first or last) end would be used to account for translation (movement)   
+of ROI 1 compared to ROI 2 (apart from the centroid mode, see below); 
 
 There are three options **Closest**, **Always first**, **Always last**.
 
