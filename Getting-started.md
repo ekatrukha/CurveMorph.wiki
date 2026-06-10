@@ -53,16 +53,32 @@ at the (intentionally exaggerated) interpolation examples below:
 	<img width="380"  alt="compare algos" src="https://github.com/user-attachments/assets/b37987e2-37d0-42ec-8403-891a7857c870">
 </picture> 
  
-In short, methods are fine, depending on the goal.   
+The choice of the algorithm depends on the goal/underlying filament behaviour.   
 
 ### Ends mapping 
 
-When you draw a line/curve ROI in Fiji, its ends are different:   
-one can be called first (where you start drawing) and the other one last (end of the drawing).   
-The transition between two ROIs requires algorithms to decide: 
-1) Which end of ROI #1 will transform to which end of ROI #2 (for both algos from above);
-2) For the morph algorithm, which (first or last) end would be used to move (account for translation) of ROI 1 (apart from the centroid mode, see below); 
+When a line/curve ROI is drawn in Fiji, its ends are different:   
+one end can be called first (where you start drawing) and the other one last (the end of the drawing).   
+To build an intermediate transition between two ROIs (ROI1 to ROI 2), the algorithms need to decide: 
+1) Which end of ROI1 will transform to which end of ROI2 (for both algos from above);
+2) For the morph algorithm, which (first or last) end would be used to account for translation (movement) of ROI 1 compared to ROI 2 (apart from the centroid mode, see below); 
 
-   
+There are three options **Closest**, **Always first**, **Always last**.
+
+In the **Always first**/**Always last** modes, the plugin will follow the order imposed by    
+the order of ROI drawing. These modes do not affect the "XY interpolation" algorithm,   
+but will produce a different result if "Morphing" is selected.    
+In **Always first** mode, the XY coordinates  of the "first end" of ROI1  
+will be interpolated to the "first end" of ROI2,    
+while the morphing (angle interpolation, shape "unbending") is performed.    
+In the **Always last**, it will happen with the "last ends".    
+ 
+In the **Closest** mode, the correspondence between ends does not depend on the order    
+of drawing, but on the distance between ROIs ends. So the end correspondence    
+will be decided based on the minimum distance among all pairs    
+(first-first, first-last, last-first, last-last).  
+
+For the "morphing" algorithm, the translation interpolation will happen    
+among the closest pair of ends, i.e. with the shortest distance.    
 
 
