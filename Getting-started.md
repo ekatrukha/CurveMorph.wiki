@@ -22,6 +22,7 @@ The ROI Manager must contain at least two (or more) ROIs assigned
 at different slice or frame positions of the image stack.  
 The ROI must be of line (Straight Line), polyline (Segmented Line),  
 or freeline (Freehand Line) type, and they can have an arbitrary thickness (Line Width).    
+ROIs of other types can be present, but will be ignored.   
 
 You can check ROI's position in a stack by selecting it in ROI Manager   
 and pressing the "Properties" button, in the "Position" field.    
@@ -37,4 +38,17 @@ Once these two are prepared, you can run the plugin and adjust parameters in the
 
 <img width="415" height="475" alt="parameters_dialog" src="https://github.com/user-attachments/assets/015abda8-07c5-49e2-a1ff-3d4de1affa57" />
 
+### Algorithm 
 
+There are two options: 
+* **Shape morphing** will interpolate ROIs width, length, and angles between segments;
+* **XY interpolation** will interpolate ROIs width and XY centerline coordinates (sampled equidistantly),  
+without length/angle preservation.   
+
+To illustrate the difference between the two methods, take a look 
+at the (intentionally exaggerated) interpolation examples below:   
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/e2bc7d51-0170-48cf-9f58-c51612aea5ac">
+	<img width="380"  alt="compare algos" src="https://github.com/user-attachments/assets/b37987e2-37d0-42ec-8403-891a7857c870">
+</picture> 
