@@ -13,3 +13,4 @@ It works with virtual stacks, multi-color images, timelapses, etc.
 * **[[Getting started]]**
 * **[[General idea]]**
 * **[[How to cite]]**
+* **[[Similar plugins]]**
