@@ -69,8 +69,8 @@ of ROI 1 compared to ROI 2 (apart from the centroid mode, see below);
 
 There are three options **Closest**, **Always first**, **Always last**.
 
-In the **Always first**/**Always last** modes, the plugin will follow the order imposed by    
-the order of ROI drawing. These modes do not affect the "XY interpolation" algorithm,   
+In the **Always first**/**Always last** modes, the plugin will follow the ends order imposed by    
+the order of ROI drawing. These modes are the same for the "XY interpolation" algorithm,   
 but will produce a different result if "Morphing" is selected.    
 In **Always first** mode, the XY coordinates  of the "first end" of ROI1  
 will be interpolated to the "first end" of ROI2,    
