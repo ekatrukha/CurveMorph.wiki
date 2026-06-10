@@ -3,7 +3,7 @@ Before you run the plugin, let's see what kind of input it expects.
 ## Input
 
 As an input, the CurveMorph takes:  
-* a stack opened in Fiji;
+* a stack (opened in Fiji);
 * list of ROIs in [ROI Manager](https://imagej.net/ij/docs/menus/analyze.html#manager).   
 
 ### input stack 
