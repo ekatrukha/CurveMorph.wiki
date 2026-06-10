@@ -8,7 +8,7 @@ As an input, the CurveMorph takes:
 
 ### input stack 
 
-It uses the currently active image of Fiji, it should be a stack  
+The plugin uses the currently active image of Fiji, which should be a stack  
 (contain more than one slice or frame or both).  
 It can be multi-color composite image.  
 Large images can be opened as Virtual stacks.   
