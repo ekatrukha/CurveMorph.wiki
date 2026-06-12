@@ -12,8 +12,8 @@ with kinesins running along it.
 You can provide a reference ROIs at different time points of the movie,   
 shown here (6 ROIs for 100 frames).   
 <picture>
-	<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ekatrukha/CurveMorph/main/logo/example/example_result_ROIsinput.gif">
-	<img alt="example movie with reference ROIs" src="https://raw.githubusercontent.com/ekatrukha/CurveMorph/main/logo/example/example_result_ROIsinput_white.gif">
+	<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ekatrukha/CurveMorph/main/logo/example/example_result_ROIsinput_extended.gif">
+	<img alt="example movie with reference ROIs" src="https://raw.githubusercontent.com/ekatrukha/CurveMorph/main/logo/example/example_result_ROIsinput_extended_white.gif">
 </picture> 
   
 The plugin will morph (or interpolate) ROI shapes at all intermediate frames:   
