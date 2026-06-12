@@ -1,8 +1,9 @@
-## 0.0.3 (coming soon)
+## 0.0.3
 
 - fixed kymo/stack generation for the range specified by ROIs;
 - fixed a typo in the dialog (thanks to Louis Romette testing);
-- fixed transparency of added ROIs (now it is taken from the first provided ROI).
+- fixed transparency of added ROIs (now it is taken from the first provided ROI);
+- changed ROI illustration.
 
 ## 0.0.2
 
