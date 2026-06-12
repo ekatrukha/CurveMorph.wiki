@@ -9,7 +9,7 @@ Therefore, there are two ways to do it, depending on a journal policy (substitut
 
 2) Alternatively, you can cite it by providing a direct link to the code, pointing out the version, like this:
 
-> "_kymographs were built using CourveMorph v.X.X.X plugin for Fiji (https://github.com/UU-cellbiology/CurveMorph)._"
+> "_kymographs were built using CurveMorph v.X.X.X plugin for Fiji (https://github.com/UU-cellbiology/CurveMorph)._"
 
 and specify the parameters used.
 
