@@ -32,7 +32,10 @@ and pressing the "Properties" button, in the "Position" field.
 > or as a single (N) digit. These two notations cannot be mixed,    
 > so if they are (in very rare cases), you need to correct to one of them.  
 
-Once these two are prepared, you can run the plugin and adjust parameters in the dialog.   
+Sometimes it is possible to automate filament tracing using [CurveTrace](https://github.com/UU-cellbiology/CurveTrace) or [Ridge Detection](https://imagej.net/plugins/ridge-detection) plugins.    
+Their output of ROIs (after cleanup) can be used as an input.   
+
+Once the stack and ROIs are prepared, you can run the plugin and adjust parameters in the dialog.   
 
 ## Parameters
 
@@ -50,8 +53,16 @@ at the (intentionally exaggerated) interpolation examples below:
 
 <picture>
 	<source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/e2bc7d51-0170-48cf-9f58-c51612aea5ac">
-	<img width="380"  alt="compare algos" src="https://github.com/user-attachments/assets/b37987e2-37d0-42ec-8403-891a7857c870">
+	<img width="380"  alt="compare algos movie" src="https://github.com/user-attachments/assets/b37987e2-37d0-42ec-8403-891a7857c870">
 </picture> 
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/28f5749a-b2e4-408a-af1c-73379e2884d0">
+	<img width="380"  alt="compare algos max proj" src="https://github.com/user-attachments/assets/d8654e16-a96b-4816-bd70-37f39237784c">
+</picture> 
+
+
+
+Movies on the left, MAX proj on the right.   
  
 The choice of the algorithm depends on the goal/underlying filament behaviour.   
 For both algorithms, the correspondence between ends of ROIs needs to be established.    
@@ -83,6 +94,55 @@ will be decided based on the minimum distance among all pairs
 (first-first, first-last, last-first, last-last).  
 
 For the "morphing" algorithm, the translation interpolation will happen    
-among the closest pair of ends, i.e. with the shortest distance.    
+among the closest pair/combination of ends, i.e. ends within the shortest distance from each other.    
 
+### Use centroid
 
+This option is available only for the "morphing" algorithm.   
+In this case, instead of using (to account for translation),   
+the position of one of the ends, the plugin will interpolate    
+ROIs centroid (center of mass) coordinates.   
+
+For in-depth details and illustrations, check **[[Algorithms and ends mapping]]** page.  
+
+### Range  
+
+This parameter specifies whether the ROI interpolation will happen over   
+the whole span of the provided stack or only over the frame range    
+where the reference ROIs are present.   
+In the first case, the frames outside of ROIs ranfe will be   
+assigned the "closest" ROI.    
+ 
+
+## Output
+
+### Add to overlay 
+
+If checked, intermediate ROIs will be added to the image overlay.  
+
+### Add to ROI Manager  
+
+If selected, intermediate ROIs will be added to ROI Manager.    
+Notice that the XY position of ROIs will be resampled.    
+
+### Make kymograph
+
+If selected, the plugin will generate a kymograph along intermediate ROIs.    
+You can choose the final kymograph intensity as "Maximum" or "Average" along the ROI width,    
+and whether to subtract "Nothing", "Minimum", "Median", or "Average" value   
+(again, at each point along the curve, perpendicular to it).    
+
+Since intermediate reconstructed ROIs can have a different length,    
+there are several options for the final kymograph single frame traces alignment  
+under the "**Kymo align**" choice box.   
+
+### Show kymograph stack  
+
+This option will output straightened parts as a stack (before collapsing it to a kymograph).   
+Since it is "raw" data, it does not depend on intensity settings and   
+there is no subtraction, but the alignment option tweaks the output.    
+
+This stack can be helpful to check if your line width is wide enough  
+to include the required features.  But also it can be used as   
+an intermediate result: you can re-align it, or register for drift      
+and make a second kymograph out of it.     
