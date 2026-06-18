@@ -1,7 +1,16 @@
 The plugin can build a kymograph along the bending/undulating   
 curves/lines/filaments (think microtubules, cilia, neurites, etc).   
 
-For example, here is a growing and [bending microtubule](https://pubmed.ncbi.nlm.nih.gov/24462000/)   
+Here is "one movie illustration" of plugin features on the growing neurites timelapse,    
+courtesy of [@cleterrier](https://github.com/cleterrier) lab:   
+
+https://github.com/user-attachments/assets/df8bae30-172e-4b88-8d1d-c8e620035293
+
+
+   
+
+For a more detailed step-by-step example, here is a timelapse recording of 
+a growing and [bending microtubule](https://pubmed.ncbi.nlm.nih.gov/24462000/)   
 with kinesins running along it.   
 
 <picture>
@@ -11,6 +20,7 @@ with kinesins running along it.
  
 You can provide a reference ROIs at different time points of the movie,   
 shown here (6 ROIs for 100 frames).   
+Usually, making reference/keyframe ROIs is an iterative process.    
 <picture>
 	<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ekatrukha/CurveMorph/main/logo/example/example_result_ROIsinput_extended.gif">
 	<img alt="example movie with reference ROIs" src="https://raw.githubusercontent.com/ekatrukha/CurveMorph/main/logo/example/example_result_ROIsinput_extended_white.gif">
