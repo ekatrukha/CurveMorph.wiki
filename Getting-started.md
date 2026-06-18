@@ -20,7 +20,11 @@ processed and re-assembled to RGB.
 
 The ROI Manager must contain at least two (or more) ROIs assigned   
 at different slice or frame positions of the image stack.  
-The ROI must be of line (Straight Line), polyline (Segmented Line),  
+Think about them as a keyframe or reference ROIs,    
+reflecting key changes in shape, so the intermediate states    
+can be interpolated/morphed.    
+
+All ROIs must be of line (Straight Line), polyline (Segmented Line),  
 or freeline (Freehand Line) type, and they can have an arbitrary thickness (Line Width).    
 ROIs of other types can be present, but will be ignored.   
 
